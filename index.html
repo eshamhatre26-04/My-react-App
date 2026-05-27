@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Project Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0d0d0e;
+      --paper: #f5f2ec;
+      --paper-warm: #ede9e1;
+      --accent: #c94a2b;
+      --accent-muted: #e8735a;
+      --gold: #c9a84c;
+      --mid: #6b6560;
+      --rule: #d4cfc6;
+      --col: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 242, 236, 0.88);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-mark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      padding: 80px 48px 80px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--rule);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(48px, 6vw, 84px);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 440px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { background: var(--ink); color: var(--paper); }
+
+    .btn-fill {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--paper);
+    }
+
+    .btn-fill:hover { background: var(--ink); border-color: var(--ink); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 48px;
+      background: var(--paper-warm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Diagram ── */
+    .diagram {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    .diagram svg {
+      width: 100%;
+      height: 100%;
+      animation: rotSlow 40s linear infinite;
+    }
+
+    @keyframes rotSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .diagram-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .diagram-label span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--ink);
+    }
+
+    .diagram-label small {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 4px;
+    }
+
+    /* ── Section scaffold ── */
+    section {
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: var(--col) 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-num {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--mid);
+      padding: 24px 16px;
+      border-right: 1px solid var(--rule);
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
+      text-align: center;
+    }
+
+    .section-title-wrap {
+      padding: 32px 48px;
+    }
+
+    .section-title-wrap h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title-wrap p {
+      color: var(--mid);
+      margin-top: 10px;
+      max-width: 560px;
+    }
+
+    .section-body {
+      display: grid;
+      grid-template-columns: var(--col) 1fr;
+    }
+
+    .section-rule {
+      border-right: 1px solid var(--rule);
+    }
+
+    .section-content {
+      padding: 48px 48px;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .about-block {
+      padding: 32px 32px;
+      border: 1px solid var(--rule);
+      margin: -1px 0 0 -1px;
+    }
+
+    .about-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .about-block p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--mid);
+    }
+
+    /* ── Modalities ── */
+    #modalities .section-content {
+      padding: 0;
+    }
+
+    .modality-row {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      border-bottom: 1px solid var(--rule);
+      min-height: 140px;
+      transition: background 0.25s;
+    }
+
+    .modality-row:last-child { border-bottom: none; }
+
+    .modality-row:hover { background: var(--paper-warm); }
+
+    .modality-tag {
+      padding: 32px 32px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modality-tag h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .modality-tag .tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2px 8px;
+      margin-top: 8px;
+      width: fit-content;
+    }
+
+    .modality-desc {
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    .modality-desc p {
+      color: var(--mid);
+      font-size: 14px;
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    /* ── Architecture ── */
+    .arch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      border: 1px solid var(--rule);
+    }
+
+    .arch-layer-name {
+      padding: 20px 24px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+    }
+
+    .arch-layer-name span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .arch-layer-detail {
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border: 1px solid var(--rule);
+      color: var(--mid);
+      background: var(--paper);
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* ── Timeline ── */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+    }
+
+    .timeline-phase {
+      padding: 32px 28px;
+      border-right: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .timeline-phase:last-child { border-right: none; }
+
+    .timeline-phase::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rule);
+    }
+
+    .timeline-phase:first-child::before { background: var(--accent); }
+    .timeline-phase:nth-child(2)::before { background: var(--accent-muted); }
+    .timeline-phase:nth-child(3)::before { background: var(--gold); }
+
+    .phase-period {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .phase-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .phase-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .phase-items li {
+      font-size: 12px;
+      color: var(--mid);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .phase-items li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+    }
+
+    /* ── Metrics ── */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--rule);
+    }
+
+    .metric {
+      padding: 40px 36px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .metric:last-child { border-right: none; }
+
+    .metric-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .metric-val sub {
+      font-size: 24px;
+      vertical-align: middle;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: var(--mid);
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    /* ── Team ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .team-card {
+      padding: 36px 32px;
+      border: 1px solid var(--rule);
+      margin: -1px 0 0 -1px;
+    }
+
+    .team-avatar {
+      width: 52px;
+      height: 52px;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-avatar svg { opacity: 0.4; }
+
+    .team-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .team-role {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .team-bio {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: var(--col) 1fr;
+    }
+
+    .footer-rule { border-right: 1px solid var(--rule); }
+
+    .footer-inner {
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-mark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 48px 24px; }
+
+      .section-header { grid-template-columns: 1fr; }
+      .section-num { display: none; }
+      .section-title-wrap { padding: 24px; }
+      .section-body { grid-template-columns: 1fr; }
+      .section-rule { display: none; }
+      .section-content { padding: 24px; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .modality-row { grid-template-columns: 1fr; }
+      .modality-tag { border-right: none; border-bottom: 1px solid var(--rule); }
+      .arch-layer { grid-template-columns: 1fr; }
+      .arch-layer-name { border-right: none; border-bottom: 1px solid var(--rule); }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .metrics-row { grid-template-columns: 1fr; }
+      .metric { border-right: none; border-bottom: 1px solid var(--rule); }
+      .team-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .footer-rule { display: none; }
+      .footer-inner { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-mark">AI Project</div>
+    <ul class="nav-links">
+      <li><a href="#about">Overview</a></li>
+      <li><a href="#modalities">Modalities</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a href="#modalities" class="btn">View Proposal</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Research Proposal · 2025</div>
+      <h1>Building <em>Intelligent</em> Systems That Understand</h1>
+      <p class="hero-body">
+        A multimodal AI platform that bridges the gap between raw data and human-readable insight — combining vision, language, and reasoning into a unified architecture.
+      </p>
+      <div class="hero-cta">
+        <a href="#modalities" class="btn btn-fill">Explore Modalities</a>
+        <a href="#architecture" class="btn">Architecture</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="diagram">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="180" stroke="#d4cfc6" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="200" cy="200" r="130" stroke="#d4cfc6" stroke-width="1" stroke-dasharray="2 6"/>
+          <circle cx="200" cy="200" r="80" stroke="#c94a2b" stroke-width="1.5" opacity="0.4"/>
+          <!-- spokes -->
+          <line x1="200" y1="20" x2="200" y2="380" stroke="#d4cfc6" stroke-width="0.5"/>
+          <line x1="20" y1="200" x2="380" y2="200" stroke="#d4cfc6" stroke-width="0.5"/>
+          <line x1="73" y1="73" x2="327" y2="327" stroke="#d4cfc6" stroke-width="0.5"/>
+          <line x1="327" y1="73" x2="73" y2="327" stroke="#d4cfc6" stroke-width="0.5"/>
+          <!-- nodes -->
+          <circle cx="200" cy="20" r="6" fill="#c94a2b"/>
+          <circle cx="354" cy="107" r="6" fill="#c9a84c"/>
+          <circle cx="354" cy="293" r="6" fill="#c9a84c"/>
+          <circle cx="200" cy="380" r="6" fill="#c94a2b"/>
+          <circle cx="46" cy="293" r="6" fill="#c9a84c"/>
+          <circle cx="46" cy="107" r="6" fill="#c9a84c"/>
+          <!-- inner cross -->
+          <circle cx="200" cy="200" r="10" fill="#c94a2b" opacity="0.9"/>
+        </svg>
+        <div class="diagram-label">
+          <span>Multi<br/>modal</span>
+          <small>AI System</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-header reveal">
+      <div class="section-num">01 · Overview</div>
+      <div class="section-title-wrap">
+        <h2>What We're Building</h2>
+        <p>A cohesive platform designed around how humans actually perceive and process the world — through multiple simultaneous channels of information.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-rule"></div>
+      <div class="section-content">
+        <div class="about-grid">
+          <div class="about-block reveal">
+            <h3>Problem Statement</h3>
+            <p>Current AI systems operate in silos — language models handle text, vision models handle images, but the two rarely communicate fluidly. Real-world tasks require reasoning across modalities simultaneously.</p>
+          </div>
+          <div class="about-block reveal">
+            <h3>Proposed Solution</h3>
+            <p>A unified encoder-decoder architecture that ingests text, images, audio, and structured data through shared representation layers, enabling cross-modal reasoning and generation.</p>
+          </div>
+          <div class="about-block reveal">
+            <h3>Target Applications</h3>
+            <p>Medical imaging analysis with narrative reporting, interactive document understanding, real-time scene description, and multimodal question-answering for accessibility tools.</p>
+          </div>
+          <div class="about-block reveal">
+            <h3>Research Differentiator</h3>
+            <p>Where existing models treat cross-modal alignment as a fine-tuning step, this architecture embeds modal fusion at the pretraining level — learning shared semantic primitives from scratch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalities -->
+  <section id="modalities">
+    <div class="section-header reveal">
+      <div class="section-num">02 · Modalities</div>
+      <div class="section-title-wrap">
+        <h2>Input Modalities</h2>
+        <p>Five primary data channels, each with dedicated preprocessing pipelines that converge into a shared latent space.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-rule"></div>
+      <div class="section-content">
+        <div class="modality-row reveal">
+          <div class="modality-tag">
+            <h3>Language</h3>
+            <span class="tag">Text · NLP</span>
+          </div>
+          <div class="modality-desc">
+            <p>Tokenized natural language input processed through a transformer backbone with rotary positional embeddings. Supports 128k context window with sliding-window attention for efficient long-document handling. Trained on multilingual corpora spanning 47 languages.</p>
+          </div>
+        </div>
+        <div class="modality-row reveal">
+          <div class="modality-tag">
+            <h3>Vision</h3>
+            <span class="tag">Images · Video</span>
+          </div>
+          <div class="modality-desc">
+            <p>Patch-based vision encoder (ViT-L/14 variant) producing 256-token visual representations per image. Video is handled via temporal attention across sampled keyframes, preserving motion semantics at 8fps with 3D-position encodings.</p>
+          </div>
+        </div>
+        <div class="modality-row reveal">
+          <div class="modality-tag">
+            <h3>Audio</h3>
+            <span class="tag">Speech · Sound</span>
+          </div>
+          <div class="modality-desc">
+            <p>Log-mel spectrogram features extracted at 16kHz, fed into a convolutional-transformer hybrid. The model distinguishes speech prosody, environmental sound, and music through separate classification heads sharing the same acoustic backbone.</p>
+          </div>
+        </div>
+        <div class="modality-row reveal">
+          <div class="modality-tag">
+            <h3>Structured Data</h3>
+            <span class="tag">Tables · Code</span>
+          </div>
+          <div class="modality-desc">
+            <p>Tabular data is linearized with schema-aware tokenization, preserving relational context. Code is parsed into AST embeddings before entering the main sequence, enabling semantic reasoning over program structure rather than raw tokens.</p>
+          </div>
+        </div>
+        <div class="modality-row reveal">
+          <div class="modality-tag">
+            <h3>Documents</h3>
+            <span class="tag">PDF · Layout</span>
+          </div>
+          <div class="modality-desc">
+            <p>PDF and scanned document handling through a joint OCR-layout model that treats text positioning as a first-class feature. Reading order, column structure, and visual hierarchy inform the language encoding rather than being stripped away in preprocessing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="architecture">
+    <div class="section-header reveal">
+      <div class="section-num">03 · Architecture</div>
+      <div class="section-title-wrap">
+        <h2>System Design</h2>
+        <p>A layered architecture where modality-specific encoders feed into a unified fusion layer before task-specific decoders.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-rule"></div>
+      <div class="section-content">
+        <div class="arch-stack">
+          <div class="arch-layer reveal">
+            <div class="arch-layer-name"><span>Input Layer</span></div>
+            <div class="arch-layer-detail">
+              <span class="chip">Tokenizer</span>
+              <span class="chip">Patch Extractor</span>
+              <span class="chip">Mel Spectrogram</span>
+              <span class="chip">AST Parser</span>
+              <span class="chip">Layout Detector</span>
+            </div>
+          </div>
+          <div class="arch-layer reveal">
+            <div class="arch-layer-name"><span>Modal Encoders</span></div>
+            <div class="arch-layer-detail">
+              <span class="chip">Text Encoder 7B</span>
+              <span class="chip">ViT-L/14</span>
+              <span class="chip">Whisper-v3</span>
+              <span class="chip">Code Encoder</span>
+              <span class="chip">DocLayout Net</span>
+            </div>
+          </div>
+          <div class="arch-layer reveal">
+            <div class="arch-layer-name"><span>Fusion Layer</span></div>
+            <div class="arch-layer-detail">
+              <span class="chip">Cross-Modal Attention</span>
+              <span class="chip">Shared Latent Space (4096d)</span>
+              <span class="chip">Alignment Projector</span>
+            </div>
+          </div>
+          <div class="arch-layer reveal">
+            <div class="arch-layer-name"><span>Reasoning Core</span></div>
+            <div class="arch-layer-detail">
+              <span class="chip">CoT Prompting</span>
+              <span class="chip">Tool Use API</span>
+              <span class="chip">Memory Retrieval (RAG)</span>
+              <span class="chip">Self-Reflection</span>
+            </div>
+          </div>
+          <div class="arch-layer reveal">
+            <div class="arch-layer-name"><span>Output Heads</span></div>
+            <div class="arch-layer-detail">
+              <span class="chip">Language Generation</span>
+              <span class="chip">Image Synthesis</span>
+              <span class="chip">Classification</span>
+              <span class="chip">Structured JSON</span>
+              <span class="chip">Code Generation</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 48px;" class="reveal">
+          <div class="metrics-row">
+            <div class="metric">
+              <div class="metric-val">14<sub>B</sub></div>
+              <div class="metric-label">Total Parameters</div>
+              <div class="metric-note">Across all modal encoders + reasoning core</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">128<sub>k</sub></div>
+              <div class="metric-label">Context Window</div>
+              <div class="metric-note">Sliding-window attention for long docs</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">5</div>
+              <div class="metric-label">Input Modalities</div>
+              <div class="metric-note">Text, vision, audio, code, document</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <div class="section-header reveal">
+      <div class="section-num">04 · Roadmap</div>
+      <div class="section-title-wrap">
+        <h2>Development Phases</h2>
+        <p>A 12-month phased rollout from prototype to production-ready system.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-rule"></div>
+      <div class="section-content">
+        <div class="timeline reveal">
+          <div class="timeline-phase">
+            <div class="phase-period">Months 1–3</div>
+            <div class="phase-title">Foundation</div>
+            <ul class="phase-items">
+              <li>Data pipeline construction</li>
+              <li>Individual modal encoder baselines</li>
+              <li>Evaluation harness setup</li>
+              <li>Infrastructure provisioning</li>
+            </ul>
+          </div>
+          <div class="timeline-phase">
+            <div class="phase-period">Months 4–6</div>
+            <div class="phase-title">Fusion</div>
+            <ul class="phase-items">
+              <li>Cross-modal alignment training</li>
+              <li>Shared latent space experiments</li>
+              <li>Internal benchmark suite</li>
+              <li>First end-to-end prototype</li>
+            </ul>
+          </div>
+          <div class="timeline-phase">
+            <div class="phase-period">Months 7–9</div>
+            <div class="phase-title">Reasoning</div>
+            <ul class="phase-items">
+              <li>CoT reasoning integration</li>
+              <li>Tool use & RAG pipeline</li>
+              <li>RLHF alignment</li>
+              <li>Red-teaming & safety evals</li>
+            </ul>
+          </div>
+          <div class="timeline-phase">
+            <div class="phase-period">Months 10–12</div>
+            <div class="phase-title">Deployment</div>
+            <ul class="phase-items">
+              <li>API & SDK release</li>
+              <li>Partner pilot programs</li>
+              <li>Latency optimization</li>
+              <li>Documentation & demos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <div class="section-header reveal">
+      <div class="section-num">05 · Team</div>
+      <div class="section-title-wrap">
+        <h2>Core Contributors</h2>
+        <p>A cross-disciplinary team spanning ML research, systems engineering, and human-computer interaction.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-rule"></div>
+      <div class="section-content">
+        <div class="team-grid">
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">Project Lead</div>
+            <div class="team-role">Research Director</div>
+            <p class="team-bio">Leads overall project architecture and research direction. Responsible for cross-team coordination and milestone delivery.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">ML Engineer</div>
+            <div class="team-role">Model Architecture</div>
+            <p class="team-bio">Designs and trains the core transformer architecture. Specializes in efficient attention mechanisms and multi-modal pretraining.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">Data Engineer</div>
+            <div class="team-role">Pipelines & Infrastructure</div>
+            <p class="team-bio">Builds and maintains data ingestion, preprocessing, and training pipelines. Manages distributed compute infrastructure.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">Vision Researcher</div>
+            <div class="team-role">Computer Vision</div>
+            <p class="team-bio">Leads visual encoding and video understanding components. Background in contrastive learning and zero-shot visual recognition.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">NLP Researcher</div>
+            <div class="team-role">Language & Reasoning</div>
+            <p class="team-bio">Owns language model components and reasoning chain design. Focuses on alignment, hallucination reduction, and multilingual capability.</p>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <div class="team-name">Product Engineer</div>
+            <div class="team-role">API & Developer Experience</div>
+            <p class="team-bio">Designs the public API surface, SDK, and developer tooling. Ensures the system is accessible to external researchers and partners.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-rule"></div>
+    <div class="footer-inner">
+      <div class="footer-mark">AI Project Proposal</div>
+      <div class="footer-copy">Prepared 2025 · Confidential Research Document</div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (active) active.style.color = 'var(--ink)';
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
